@@ -1,0 +1,243 @@
+/* ---------------------------
+   MAIN CONTAINER
+---------------------------- */
+.analysis-container {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(to bottom right, #0b0f3d, #1a1a2e, #000);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* ---------------------------
+   GLOW EFFECTS
+---------------------------- */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  animation: pulse 4s infinite;
+}
+
+.glow-left {
+  top: 60px;
+  left: 20px;
+  width: 240px;
+  height: 240px;
+  background: rgba(59, 130, 246, 0.3);
+}
+
+.glow-right {
+  bottom: 60px;
+  right: 20px;
+  width: 260px;
+  height: 260px;
+  background: rgba(147, 51, 234, 0.3);
+  animation-delay: 0.2s;
+}
+
+/* PULSE ANIMATION */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* ---------------------------
+   CARD
+---------------------------- */
+.analysis-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 0 0 60px -10px rgba(0, 0, 0, 0.6);
+  margin: 0 auto;
+}
+
+/* Card Outer Border */
+.card-border {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+/* ---------------------------
+   TYPOGRAPHY
+---------------------------- */
+.analysis-title {
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  color: white;
+  margin-bottom: 28px;
+  letter-spacing: 0.05em;
+}
+
+.analysis-title span {
+  color: #60a5fa;
+}
+
+/* ---------------------------
+   INFO BOXES
+---------------------------- */
+.analysis-info {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.analysis-info p:first-child {
+  color: #9ca3af;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.analysis-info p:last-child {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.analysis-highlight {
+  font-size: 1.4rem !important;
+  color: #60a5fa !important;
+}
+
+/* ---------------------------
+   TARGET BOX
+---------------------------- */
+.target-box {
+  margin-top: 22px;
+  padding: 14px;
+  background: linear-gradient(to right, rgba(59, 130, 246, 0.2), rgba(147, 51, 234, 0.2));
+  border-radius: 12px;
+  text-align: center;
+}
+
+.target-box p {
+  color: #d1d5db;
+  font-size: 0.8rem;
+}
+
+.target-box strong {
+  color: white;
+  font-size: 1.05rem;
+}
+
+/* ---------------------------
+   BUTTONS
+---------------------------- */
+.analysis-buttons {
+  margin-top: 22px;
+  display: flex;
+  gap: 10px;
+}
+
+.analysis-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 1rem;
+}
+
+.analysis-btn-primary {
+  background: linear-gradient(to right, #2563eb, #3b82f6);
+  color: white;
+}
+
+.analysis-btn-primary:hover {
+  background: linear-gradient(to right, #1d4ed8, #2563eb);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.analysis-btn-secondary {
+  background: #374151;
+  color: white;
+}
+
+.analysis-btn-secondary:hover {
+  background: #1f2937;
+}
+
+/* ---------------------------
+   RESPONSIVE BREAKPOINTS
+---------------------------- */
+
+/* Tablets (768px) */
+@media (max-width: 768px) {
+  .analysis-card {
+    padding: 26px 22px;
+    max-width: 380px;
+  }
+  .analysis-title {
+    font-size: 1.8rem;
+  }
+  .glow-left, .glow-right {
+    filter: blur(90px);
+  }
+}
+
+/* Large Phones (480px) */
+@media (max-width: 480px) {
+  .analysis-card {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+  .analysis-title {
+    font-size: 1.6rem;
+  }
+  .analysis-btn {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+  .glow-left, .glow-right {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* Small Phones (360px and below) */
+@media (max-width: 360px) {
+  .analysis-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+  .analysis-title {
+    font-size: 1.4rem;
+  }
+  .analysis-info p:last-child {
+    font-size: 1rem;
+  }
+  .analysis-btn {
+    font-size: 0.85rem;
+    padding: 9px;
+  }
+  .target-box strong {
+    font-size: 1rem;
+  }
+}

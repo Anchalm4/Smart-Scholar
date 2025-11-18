@@ -1,0 +1,105 @@
+.roadmap-page {
+  padding: 40px;
+  color: #fff;
+  background: #080b12;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+/* HEADER */
+.roadmap-header h1 {
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.roadmap-header span {
+  color: #00e6ff;
+}
+
+.role-tag {
+  background: rgba(0, 230, 255, 0.15);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  color: #00e6ff;
+}
+
+/* TIMELINE */
+.timeline-container {
+  margin-top: 40px;
+  border-left: 3px solid rgba(0, 230, 255, 0.4);
+  margin-left: 20px;
+  padding-left: 20px;
+}
+
+.timeline-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.timeline-step::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 12px;
+  width: 14px;
+  height: 14px;
+  background: #00e6ff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00e6ff;
+}
+
+.step-icon {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  display: flex;
+}
+
+.step-content h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+  color: #00e6ff;
+}
+
+.step-content p {
+  color: #b8c7d8;
+  line-height: 1.5;
+}
+
+/* CTA BUTTON */
+.cta-btn {
+  margin-top: 40px;
+  background: linear-gradient(to right, #00e6ff, #0075ff);
+  padding: 14px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px #00e6ff;
+}
+
+.loading {
+  padding: 30px;
+  font-size: 22px;
+  text-align: center;
+  color: #00e6ff;
+}

@@ -1,0 +1,257 @@
+/* =========================================================
+   MAIN DASHBOARD CONTAINER
+========================================================= */
+.dashboard-container {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(to bottom right, #0b0f3d, #1a1a2e, #000);
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;   /* FIXED: makes mobile view centered */
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   GLOW EFFECTS
+========================================================= */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  animation: pulse 4s infinite;
+}
+
+.glow-left {
+  top: 80px;
+  left: 40px;
+  width: 280px;
+  height: 280px;
+  background: rgba(59, 130, 246, 0.3);
+}
+
+.glow-right {
+  bottom: 80px;
+  right: 40px;
+  width: 320px;
+  height: 320px;
+  background: rgba(147, 51, 234, 0.3);
+  animation-delay: 0.25s;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.07);
+  }
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+.dashboard-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 0 60px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Prevent card from shrinking on mobile */
+.dashboard-card,
+.profile-item {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+.dashboard-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  text-align: center;
+  color: white;
+  margin-bottom: 32px;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+.empty-state {
+  text-align: center;
+  padding: 28px 16px;
+}
+
+.empty-state p {
+  color: #9ca3af;
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+}
+
+.start-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(to right, #16a34a, #2563eb);
+  color: white;
+  font-weight: 600;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   PROFILE LIST ITEMS
+========================================================= */
+.profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-item {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Mobile fix: prevent overflow */
+.profile-item > * {
+  flex: 1;
+}
+
+.profile-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.profile-info h3 {
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.profile-info p {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.view-link {
+  color: #60a5fa;
+  font-weight: 500;
+  padding: 8px 14px;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+/* Tablet (≤ 768px) */
+@media (max-width: 768px) {
+
+  .dashboard-card {
+    padding: 32px 24px;
+    max-width: 90%;
+  }
+
+  .dashboard-title {
+    font-size: 2.1rem;
+  }
+
+  .profile-item {
+    padding: 16px;
+  }
+
+  .glow-left,
+  .glow-right {
+    width: 180px;
+    height: 180px;
+    filter: blur(90px);
+  }
+}
+
+/* Mobile Large (≤ 480px) */
+@media (max-width: 480px) {
+
+  .dashboard-container {
+    padding: 12px;
+    align-items: flex-start; /* Better for scrolling */
+  }
+
+  .dashboard-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+    width: 100%;
+  }
+
+  .dashboard-title {
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+  }
+
+  .profile-item {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .start-btn {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .glow-left,
+  .glow-right {
+    width: 130px;
+    height: 130px;
+    filter: blur(70px);
+  }
+}
+
+/* Small Phones (≤ 360px) */
+@media (max-width: 360px) {
+
+  .dashboard-card {
+    padding: 16px;
+  }
+
+  .dashboard-title {
+    font-size: 1.55rem;
+  }
+
+  .profile-info h3 {
+    font-size: 1rem;
+  }
+
+  .profile-info p {
+    font-size: 0.78rem;
+  }
+
+  .start-btn {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+  }
+}

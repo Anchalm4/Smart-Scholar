@@ -1,0 +1,159 @@
+/* -------------------------
+   MAIN CONTAINER
+-------------------------- */
+.ats-container {
+  padding: 40px;
+  color: white;
+  background: #0b0f17;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+/* -------------------------
+   FORM CARD
+-------------------------- */
+.ats-form {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 24px;
+  border-radius: 14px;
+  max-width: 450px;
+  width: 100%;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.3);
+}
+
+/* Form Labels (optional improvement) */
+.ats-form label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #cfcfcf;
+}
+
+/* -------------------------
+   INPUT FIELDS
+-------------------------- */
+.ats-form input,
+.ats-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+}
+
+.ats-form input::placeholder,
+.ats-form textarea::placeholder {
+  color: #a0a0a0;
+}
+
+/* Textarea styling */
+.ats-form textarea {
+  resize: none;
+  height: 120px;
+}
+
+/* -------------------------
+   BUTTON
+-------------------------- */
+button {
+  background: linear-gradient(90deg, #00e6ff, #00b3ff);
+  padding: 14px;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.25s ease;
+  color: #000;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #00cbe6, #0098cc);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 230, 255, 0.4);
+}
+
+/* -------------------------
+   RESULT BOX
+-------------------------- */
+.ats-result {
+  margin-top: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.25);
+}
+
+.ats-result h3 {
+  margin-bottom: 14px;
+}
+
+/* Code Preview Styling */
+.preview pre {
+  background: #000;
+  padding: 12px;
+  white-space: pre-wrap;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.92rem;
+}
+
+/* -------------------------
+   RESPONSIVE DESIGN
+-------------------------- */
+
+/* Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+  .ats-container {
+    padding: 24px;
+    align-items: center;
+  }
+
+  .ats-form,
+  .ats-result {
+    max-width: 100%;
+  }
+}
+
+/* Large Phones (max-width: 480px) */
+@media (max-width: 480px) {
+  .ats-container {
+    padding: 16px;
+  }
+
+  .ats-form {
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  button {
+    font-size: 1rem;
+    padding: 12px;
+  }
+}
+
+/* Small Phones (max-width: 360px) */
+@media (max-width: 360px) {
+  .ats-container {
+    padding: 12px;
+  }
+
+  .ats-form {
+    padding: 16px;
+  }
+
+  .preview pre {
+    font-size: 0.85rem;
+  }
+}
