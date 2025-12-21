@@ -103,3 +103,161 @@
   text-align: center;
   color: #00e6ff;
 }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(0, 230, 255, 0.25);
+  border-radius: 18px;
+  padding: 32px;
+  max-width: 420px;
+  text-align: center;
+  color: white;
+  position: relative;
+  box-shadow: 0 0 40px rgba(0, 230, 255, 0.3);
+}
+
+.modal-box h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+  color: #00e6ff;
+}
+
+.modal-box p {
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.modal-sub {
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.modal-close:hover {
+  color: #00e6ff;
+}
+
+@media (max-width: 640px) {
+  .roadmap-page {
+    padding: 16px;
+  }
+
+  .roadmap-header h1 {
+    font-size: 22px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .role-tag {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+
+  .timeline-container {
+    margin-left: 10px;
+    padding-left: 16px;
+    border-left-width: 2px;
+  }
+
+  .timeline-step {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .timeline-step::before {
+    left: -26px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .step-content h3 {
+    font-size: 16px;
+  }
+
+  .step-content p {
+    font-size: 0.9rem;
+  }
+
+  .cta-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .modal-box {
+    max-width: 90%;
+    padding: 22px;
+  }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .roadmap-page {
+    padding: 28px;
+  }
+
+  .roadmap-header h1 {
+    font-size: 26px;
+  }
+
+  .timeline-container {
+    margin-left: 16px;
+    padding-left: 18px;
+  }
+
+  .step-content h3 {
+    font-size: 18px;
+  }
+
+  .modal-box {
+    max-width: 380px;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .roadmap-page {
+    padding: 40px;
+  }
+}
+@media (min-width: 1441px) {
+  .roadmap-page {
+    padding: 56px;
+  }
+
+  .roadmap-header h1 {
+    font-size: 36px;
+  }
+
+  .timeline-container {
+    margin-left: 28px;
+    padding-left: 28px;
+  }
+
+  .step-content h3 {
+    font-size: 22px;
+  }
+
+  .modal-box {
+    max-width: 480px;
+  }
+}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { motion } from "framer-motion";
-import { CheckCircle, Rocket, Target, ArrowUpRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { CheckCircle, Rocket, Target, ArrowUpRight, X } from "lucide-react";
 import "./RoadmapPages.css";
 
 export default function RoadmapPages() {
@@ -11,6 +11,7 @@ export default function RoadmapPages() {
 
   const [roadmap, setRoadmap] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showModal, setShowModal] = useState(false); // 👈 NEW
 
   useEffect(() => {
     if (!userId) return;
@@ -21,13 +22,10 @@ export default function RoadmapPages() {
         setRoadmap(res.data);
         setLoading(false);
       })
-      .catch((err) => {
-        console.log(err);
-        setLoading(false);
-      });
+      .catch(() => setLoading(false));
   }, [userId]);
 
-  if (loading) 
+  if (loading)
     return <div className="loading">Generating your personalized roadmap...</div>;
 
   if (!roadmap)
@@ -36,14 +34,14 @@ export default function RoadmapPages() {
   return (
     <div className="roadmap-page">
 
-      {/* PAGE HEADER */}
-      <motion.div 
-        initial={{ opacity: 0, y: -20 }} 
-        animate={{ opacity: 1, y: 0 }} 
+      {/* HEADER */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
         className="roadmap-header"
       >
         <h1>
-          <Rocket size={32} /> Your Roadmap to  
+          <Rocket size={32} /> Your Roadmap to
           <span> {roadmap.dream_company} </span>
         </h1>
 
@@ -54,7 +52,6 @@ export default function RoadmapPages() {
 
       {/* TIMELINE */}
       <div className="timeline-container">
-
         {roadmap.steps.map((step, i) => (
           <motion.div
             key={i}
@@ -73,18 +70,52 @@ export default function RoadmapPages() {
             </div>
           </motion.div>
         ))}
-
       </div>
 
       {/* CTA */}
-      <motion.a
-        href="#"
+      <motion.button
         className="cta-btn"
+        onClick={() => setShowModal(true)}   // 👈 IMPORTANT
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
       >
         Start Your Journey <ArrowUpRight size={18} />
-      </motion.a>
+      </motion.button>
+
+      {/* MODAL */}
+      <AnimatePresence>
+        {showModal && (
+          <motion.div
+            className="modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              className="modal-box"
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.85, opacity: 0 }}
+            >
+              <button className="modal-close" onClick={() => setShowModal(false)}>
+                <X />
+              </button>
+
+              <h2>🚧 We’re Building This!</h2>
+              <p>
+                This journey experience is currently under development.
+                We’re crafting something powerful — real tasks, tracking,
+                mentorship & progress analytics.
+              </p>
+
+              <p className="modal-sub">
+                Stay tuned. You’ll be the first to unlock it.
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </div>
   );
 }

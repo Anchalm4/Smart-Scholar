@@ -1,17 +1,7 @@
 // src/pages/LandingPage.jsx
-
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import {
-  BarChart3,
-  Target,
-  Trophy,
-  ArrowRight,
-  Mail,
-  Phone,
-  MapPin,
-  CheckCircle,
-} from "lucide-react";
+import { BarChart3, Target, Trophy, ArrowRight, Mail, Phone, MapPin, CheckCircle } from "lucide-react";
 import { useState, useEffect } from "react";
 import "./LandingPage.css";
 
@@ -58,24 +48,14 @@ export default function LandingPage() {
 
   return (
     <div className="landing-container">
-      {/* ========================= NAVBAR ========================= */}
       <nav className="landing-nav">
         <div className="nav-container">
-
-          {/* --- LOGO IMAGE --- */}
           <Link to="/" className="nav-logo">
-            <img
-              src="/IMG-20251118-WA0001[1].jpg"
-              alt="SmartScholar Logo"
-              className="h-14 w-auto object-contain"
-            />
+            Smart<span className="text-blue-400">Scholar</span>
           </Link>
-
-          {/* (Menu Buttons Removed Here Because You Wanted Only Logo) */}
         </div>
       </nav>
 
-      {/* ========================= HERO SECTION ========================= */}
       <section id="home" className="hero-section">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="hero-content">
           <h1 className="hero-title">
@@ -95,56 +75,40 @@ export default function LandingPage() {
         </motion.div>
       </section>
 
-      {/* ========================= ABOUT SECTION ========================= */}
       <section id="about" className="about-section">
         <div className="section-container">
           <h2 className="section-title">About SmartScholar</h2>
-
           <div className="about-grid">
-            
-            {/* LEFT SIDE TEXT */}
             <div className="about-text">
               <p className="text-lg text-gray-300 leading-relaxed">
-                SmartScholar is an <strong>AI-powered CGPA calculator</strong> designed specifically for Indian engineering students.
-                We analyze your academic performance and tell you <strong>exactly what average you need</strong> in upcoming semesters.
+                SmartScholar is an <strong>AI-powered CGPA calculator</strong> designed specifically for Indian engineering students. 
+                We analyze your current academic performance and tell you <strong>exactly what average you need</strong> in remaining semesters to hit placement cutoffs.
               </p>
-
               <p className="mt-4 text-gray-300">
-                Built by students, for students — trusted by <strong>10,000+</strong> across IITs, NITs, and top private colleges.
+                Built by students, for students — trusted by <strong>10,000+</strong> users across IITs, NITs, and top private colleges.
               </p>
-
               <div className="mt-6 flex gap-4 flex-wrap">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-green-400" />
-                  Accurate Predictions
+                  <span>Accurate Predictions</span>
                 </div>
-
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-green-400" />
-                  Real Company Cutoffs
+                  <span>Real Company Cutoffs</span>
                 </div>
-
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-green-400" />
-                  Free Forever
+                  <span>Free Forever</span>
                 </div>
               </div>
             </div>
-
-            {/* RIGHT SIDE IMAGE (UPDATED) */}
             <div className="about-image">
-              <img
-                src="/IMG-20251118-WA0001[1].jpg"
-                alt="SmartScholar"
-                className="rounded-2xl h-80 w-full object-contain shadow-xl bg-black/20 p-4"
-              />
+              <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl h-80 w-full animate-pulse"></div>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* ========================= FEATURES SECTION ========================= */}
       <section id="features" className="features-section">
         <div className="section-container">
           <h2 className="section-title">Why Choose SmartScholar?</h2>
@@ -160,7 +124,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ========================= HOW IT WORKS ========================= */}
       <section id="how" className="how-section">
         <div className="section-container">
           <h2 className="section-title">How It Works</h2>
@@ -176,16 +139,14 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ========================= TESTIMONIALS ========================= */}
       <section id="testimonials" className="testimonials-section">
         <div className="section-container">
           <h2 className="section-title">What Students Say</h2>
-
           <div className="testimonials-grid">
             {[
               { name: "Rahul Sharma", college: "IIT Delhi", text: "Improved from 6.8 to 8.2 in 2 semesters!" },
               { name: "Priya Patel", college: "NIT Trichy", text: "Got Google internship with perfect CGPA planning." },
-              { name: "Aman Verma", college: "VIT Vellore", text: "Best CGPA tracker tool ever." },
+              { name: "Aman Verma", college: "VIT Vellore", text: "Best tool for placement prep. Simple & accurate." },
             ].map((t, i) => (
               <div key={i} className="testimonial-card">
                 <p className="testimonial-text">"{t.text}"</p>
@@ -196,40 +157,32 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ========================= CONTACT ========================= */}
       <section id="contact" className="contact-section">
         <div className="section-container">
           <h2 className="section-title">Contact Us</h2>
-
           <div className="contact-grid">
             <div className="contact-info">
               <h3 className="text-2xl font-bold mb-6">Get in Touch</h3>
-
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
                   <Mail className="w-5 h-5 text-blue-400" />
-                  support@smartscholar.in
+                  <span>support@smartscholar.in</span>
                 </div>
-
                 <div className="flex items-center gap-3">
                   <Phone className="w-5 h-5 text-blue-400" />
-                  +91 98765 43210
+                  <span>+91 98765 43210</span>
                 </div>
-
                 <div className="flex items-center gap-3">
                   <MapPin className="w-5 h-5 text-blue-400" />
-                  Bengaluru, India
+                  <span>Bengaluru, India</span>
                 </div>
               </div>
             </div>
-
-            {/* CONTACT FORM */}
             <div className="contact-form">
               <form className="space-y-4">
                 <input type="text" placeholder="Your Name" className="contact-input" />
                 <input type="email" placeholder="Your Email" className="contact-input" />
                 <textarea placeholder="Your Message" rows="4" className="contact-input"></textarea>
-
                 <button type="submit" className="contact-btn">
                   Send Message <ArrowRight className="ml-2 w-5 h-5" />
                 </button>
@@ -239,14 +192,22 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ========================= FOOTER ========================= */}
+      <section className="cta-section">
+        <div className="section-container text-center">
+          <h2 className="cta-title">Ready to Secure Your Placement?</h2>
+          <p className="cta-desc">Join 10,000+ students already tracking their CGPA</p>
+          <Link to="/register" className="cta-btn">
+            Get Started Free <ArrowRight className="ml-2 w-5 h-5" />
+          </Link>
+        </div>
+      </section>
+
       <footer className="landing-footer">
         <div className="footer-container">
           <div>
             <h3 className="footer-logo">Smart<span className="text-blue-400">Scholar</span></h3>
             <p className="footer-desc">Your AI-powered placement companion</p>
           </div>
-
           <div className="footer-links">
             {navItems.map((item) => (
               <a key={item.label} href={item.href} className="footer-link">
@@ -254,7 +215,6 @@ export default function LandingPage() {
               </a>
             ))}
           </div>
-
           <p className="footer-copy">© 2025 SmartScholar. All rights reserved.</p>
         </div>
       </footer>

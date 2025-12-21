@@ -36,9 +36,11 @@ def update_user_route(user_id: int, user: UserUpdate, db: Session = Depends(get_
         raise HTTPException(status_code=404, detail="User not found")
     return updated
 
+
+
 @router.delete("/{user_id}")
 def delete_user_route(user_id: int, db: Session = Depends(get_db)):
     deleted = delete_user(db, user_id)
     if not deleted:
         raise HTTPException(status_code=404, detail="User not found")
-    return {"message": "User deleted successfully"}
+    return {"message": "User deleted successfully"}

@@ -573,3 +573,127 @@
     display: block;
   }
 }
+
+@media (max-width: 640px) {
+  .landing-nav {
+    padding: 0.6rem 0;
+  }
+
+  .nav-container {
+    padding: 0 1rem;
+  }
+
+  .hero-section {
+    padding: 0 1rem;
+    min-height: 90vh;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary,
+  .cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .section-container {
+    padding: 3rem 1rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .features-grid,
+  .steps-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-section,
+  .contact-section,
+  .cta-section {
+    padding: 4rem 1rem;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  .about-grid,
+  .contact-grid {
+    gap: 2.5rem;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+
+  .section-container {
+    padding: 4rem 2rem;
+  }
+}
+
+@media (min-width: 1441px) {
+  .nav-container,
+  .section-container,
+  .about-grid,
+  .contact-grid,
+  .footer-container {
+    max-width: 1400px;
+  }
+
+  .hero-title {
+    font-size: 4rem;
+  }
+
+  .hero-desc {
+    font-size: 1.35rem;
+  }
+
+  .section-title {
+    font-size: 2.8rem;
+  }
+
+  .cta-title {
+    font-size: 3rem;
+  }
+}

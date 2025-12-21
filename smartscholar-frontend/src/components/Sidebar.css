@@ -1,12 +1,15 @@
+/* =========================
+   SIDEBAR BASE
+========================= */
 .sidebar {
   position: fixed;
-  left: 0;
   top: 0;
+  left: 0;
   width: 70px;
   height: 100vh;
   backdrop-filter: blur(12px);
   background: rgba(20, 20, 20, 0.55);
-  border-right: 1px solid rgba(255,255,255,0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
   transition: width 0.25s ease;
   display: flex;
   flex-direction: column;
@@ -17,65 +20,287 @@
   width: 220px;
 }
 
+/* =========================
+   HEADER
+========================= */
 .sidebar-header {
   padding: 20px;
   font-size: 1.4rem;
-  color: white;
-  font-weight: bold;
+  font-weight: 700;
+  color: #ffffff;
   text-align: center;
+  letter-spacing: 0.5px;
 }
 
+/* =========================
+   NAV
+========================= */
 .sidebar-nav {
-  margin-top: 30px;
+  margin-top: 28px;
   display: flex;
   flex-direction: column;
 }
 
-.sidebar-nav a {
+/* LINKS + BUTTONS (UNIFIED) */
+.sidebar-nav a,
+.sidebar-nav .sidebar-btn {
+  all: unset;
   padding: 14px 20px;
-  text-decoration: none;
-  color: rgb(200, 200, 200);
   display: flex;
   align-items: center;
-  gap: 10px;
-  transition: background 0.2s ease, padding 0.2s ease;
+  gap: 12px;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  border-radius: 10px;
 }
 
-.sidebar-nav a .text {
-  opacity: 0;
+/* ICON */
+.sidebar-nav svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* TEXT */
+.sidebar-nav .text {
   white-space: nowrap;
+  opacity: 0;
   transition: opacity 0.25s ease;
+  font-size: 14px;
 }
 
-.sidebar.expanded a .text {
+.sidebar.expanded .sidebar-nav .text {
   opacity: 1;
 }
 
-.sidebar-nav a:hover {
-  background: rgba(255,255,255,0.1);
+/* HOVER */
+.sidebar-nav a:hover,
+.sidebar-nav .sidebar-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
 }
 
-.sidebar-nav .active {
-  background: rgba(255,255,255,0.2);
-  color: white;
+/* ACTIVE */
+.sidebar-nav a.active {
+  background: rgba(0, 230, 255, 0.18);
+  color: #00e6ff;
 }
 
+.sidebar-nav a.active svg {
+  opacity: 1;
+  color: #00e6ff;
+}
+
+/* =========================
+   FOOTER
+========================= */
 .sidebar-footer {
   margin-top: auto;
-  padding: 20px;
+  padding: 18px;
 }
 
+/* LOGOUT */
 .logout-btn {
+  all: unset;
   width: 100%;
   padding: 12px;
-  border: none;
-  background: rgba(255,0,0,0.3);
-  color: white;
-  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(255, 0, 0, 0.25);
+  color: #ffffff;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background 0.2s ease;
 }
 
 .logout-btn:hover {
-  background: rgba(255,0,0,0.5);
+  background: rgba(255, 0, 0, 0.45);
+}
+
+/* =========================
+   MODAL OVERLAY
+========================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* =========================
+   MODAL BOX
+========================= */
+.modal-box {
+  position: relative;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(0, 230, 255, 0.25);
+  border-radius: 18px;
+  padding: 30px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 0 40px rgba(0, 230, 255, 0.35);
+  animation: pop 0.25s ease-out;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-box h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #00e6ff;
+}
+
+.modal-box p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.modal-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* CLOSE BUTTON */
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+  color: #00e6ff;
+}
+
+/* =========================
+   MOBILE (BOTTOM BAR)
+========================= */
+@media (max-width: 640px) {
+  .sidebar {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 72px;
+    flex-direction: row;
+    border-right: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    backdrop-filter: none;                 /* 🔥 BLINK FIX */
+
+  }
+
+  .sidebar-header {
+    display: none;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    width: 100%;
+    margin-top: 0;
+    align-items: center;
+    gap: 6px;
+
+    /* ✅ KEY FIX */
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .sidebar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-nav a,
+  .sidebar-nav .sidebar-btn,
+  .sidebar-nav .sidebar-logout {
+    min-width: 64px;            /* 👈 each item gets space */
+    padding: 8px 6px;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;             /* 👈 VERY IMPORTANT */
+  }
+
+  .sidebar-nav .text {
+    opacity: 1;
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+}
+
+
+/* =========================
+   TABLET
+========================= */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .sidebar {
+    width: 64px;
+  }
+
+  .sidebar.expanded {
+    width: 200px;
+  }
+
+  .sidebar-header {
+    font-size: 1.2rem;
+  }
+}
+
+/* =========================
+   LARGE SCREENS
+========================= */
+@media (min-width: 1441px) {
+  .sidebar {
+    width: 80px;
+  }
+
+  .sidebar.expanded {
+    width: 260px;
+  }
+
+  .sidebar-header {
+    font-size: 1.6rem;
+  }
+
+  .sidebar-nav a,
+  .sidebar-nav .sidebar-btn {
+    padding: 16px 24px;
+  }
+
+  .modal-box {
+    max-width: 480px;
+  }
+}
+
+.sidebar {
+  flex-shrink: 0;          /* 🔥 sidebar kabhi shrink nahi hoga */
+  contain: layout paint;  /* 🔥 browser reflow isolate */
 }

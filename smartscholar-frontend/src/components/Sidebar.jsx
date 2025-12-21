@@ -1,5 +1,14 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
+import {
+  LayoutDashboard,
+  User,
+  Route,
+  FileSearch,
+  FileText,
+  Heart,
+  LogOut
+} from "lucide-react";
 import "./Sidebar.css";
 
 export default function Sidebar() {
@@ -7,52 +16,73 @@ export default function Sidebar() {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div
+    <aside
       className={`sidebar ${expanded ? "expanded" : ""}`}
       onMouseEnter={() => setExpanded(true)}
       onMouseLeave={() => setExpanded(false)}
     >
+      {/* HEADER */}
       <div className="sidebar-header">
-        <span className="logo">{expanded ? "Smart Scholar" : "SS"}</span>
+        <span className="logo">
+          {expanded ? "Smart Scholar" : "SS"}
+        </span>
       </div>
 
+      {/* NAV */}
       <nav className="sidebar-nav">
-        <Link to="/dashboard" className={pathname === "/dashboard" ? "active" : ""}>
-          📊 <span className="text">Dashboard</span>
+        <Link
+          to="/dashboard"
+          className={pathname === "/dashboard" ? "active" : ""}
+        >
+          <LayoutDashboard size={20} />
+          <span className="text">Dashboard</span>
         </Link>
 
-        <Link to="/profile" className={pathname === "/profile" ? "active" : ""}>
-          👤 <span className="text">Edit Profile</span>
+        <Link
+          to="/profile"
+          className={pathname === "/profile" ? "active" : ""}
+        >
+          <User size={20} />
+          <span className="text">Edit Profile</span>
         </Link>
 
-        <Link to="/roadmaps" className={pathname === "/roadmaps" ? "active" : ""}>
-          🛣️ <span className="text">Roadmaps</span>
+        <Link
+          to="/roadmaps"
+          className={pathname === "/roadmaps" ? "active" : ""}
+        >
+          <Route size={20} />
+          <span className="text">Roadmaps</span>
         </Link>
 
-<Link to="/ats-checker" className={pathname === "/ats-checker" ? "active" : ""}>
-          📄 <span className="text">ATS Score</span>
+        <Link
+          to="/ats-checker"
+          className={pathname === "/ats-checker" ? "active" : ""}
+        >
+          <FileSearch size={20} />
+          <span className="text">ATS Score</span>
         </Link>
 
-        <Link to="/resume" className={pathname === "/resume" ? "active" : ""}>
-          📝 <span className="text">Resume Builder</span>
+        {/* RESUME BUILDER (NORMAL LINK NOW) */}
+        <Link
+          to="/resume-builder"
+          className={pathname === "/resume-builder" ? "active" : ""}
+        >
+          <FileText size={20} />
+          <span className="text">Resume Builder</span>
         </Link>
-        {/* <Link to="/love" className={pathname === "/love" ? "active" : ""}>
-  ❤️ <span className="text">Surprise</span>
-</Link> */}
 
-      </nav>
-
-      <div className="sidebar-footer">
+        {/* LOGOUT */}
         <button
-          className="logout-btn"
+          className="sidebar-logout"
           onClick={() => {
             localStorage.clear();
             window.location.href = "/login";
           }}
         >
-          🚪 <span className="text">Logout</span>
+          <LogOut size={20} />
+          <span className="text">Logout</span>
         </button>
-      </div>
-    </div>
+      </nav>
+    </aside>
   );
 }

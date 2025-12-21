@@ -31,7 +31,7 @@ app.add_middleware(
 # Routes
 app.include_router(user_router)
 app.include_router(roadmap_router)
-app.include_router(auth_router)
+app.include_router(auth_router) 
 app.include_router(profile_router)
 app.include_router(user_roadmap_router)
 app.include_router(ats_router)

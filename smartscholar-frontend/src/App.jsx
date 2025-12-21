@@ -7,13 +7,13 @@ import Dashboard from "./pages/Dashboard";
 import RoadmapPages from "./pages/RoadmapPages";
 import LandingPage from "./pages/LandingPage";
 import AtsChecker from "./pages/AtsChecker";
-// import LovePage from "./pages/LovePage";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import GuestRoute from "./components/GuestRoute";
 
 // 🆕 NEW IMPORT
 import DashboardLayout from "./layout/DashboardLayout";
+import ResumeBuilder from "./pages/ResumeBuilder";
 
 function App() {
   return (
@@ -54,7 +54,8 @@ function App() {
           <Route path="/profile" element={<ProfileForm />} />
           <Route path="/roadmaps" element={<RoadmapPages />} />
           <Route path="/ats-checker" element={<AtsChecker />} />
-          {/* <Route path="/love" element={<LovePage />} /> */}
+          <Route path="/resume-builder" element={<ResumeBuilder />} />
+
 
         </Route>
 

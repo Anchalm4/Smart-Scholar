@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { updateProfile } from "../api";
 import "./ProfileForm.css";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 export default function ProfileForm() {
 
@@ -9,39 +11,25 @@ export default function ProfileForm() {
   const savedUser = localStorage.getItem("user");
   const user = savedUser && savedUser !== "undefined" ? JSON.parse(savedUser) : null;
   const userId = user?.id;
+const navigate = useNavigate();
 
   const [step, setStep] = useState(1);
 
-  // Correct Form State (matched with backend)
-  const [form, setForm] = useState({
-    semester: "",
-    cgpa: "",
-    desired_cgpa: "",
-    area_of_interest: "",
-    phone_no: "",
-    dream_company: "",
-    dream_role: "",
-    skills: [],
-  });
+  // ✔ FIXED FIELDS (match backend exactly)
+const [form, setForm] = useState({
+  semester: "",
+  cgpa: "",
+  desired_cgpa: "",
+  area_of_interest: "",
+  phone_no: "",
+  dream_company: "",
+  dream_role: "",
+  skills: [],
+});
 
-  const [skillInput, setSkillInput] = useState("");
+
   const [loading, setLoading] = useState(false);
 
-  // Add Skill
-  const addSkill = () => {
-    if (skillInput.trim() !== "") {
-      setForm({ ...form, skills: [...form.skills, skillInput.trim()] });
-      setSkillInput("");
-    }
-  };
-
-  // Remove Skill
-  const removeSkill = (index) => {
-    const updated = form.skills.filter((_, i) => i !== index);
-    setForm({ ...form, skills: updated });
-  };
-
-  // Step 1 → Step 2
   const handleNext = (e) => {
     e.preventDefault();
     setStep(2);
@@ -49,54 +37,84 @@ export default function ProfileForm() {
 
   const handleBack = () => setStep(1);
 
-  // FINAL SUBMIT
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setLoading(true);
 
-    try {
-      await updateProfile(userId, {
-        semester: parseInt(form.semester),
-        cgpa: parseFloat(form.cgpa),
-        desired_cgpa: parseFloat(form.desired_cgpa),
-        area_of_interest: form.area_of_interest,
-        phone_no: form.phone_no,
-        dream_company: form.dream_company,
-        dream_role: form.dream_role,
-        skills: form.skills,
-        roadmap: [], // JSONB field
+  // 👇 DEBUG LINE — YAHI ADD KARO
+  console.log("SUBMIT DATA 👉", {
+    semester: form.semester,
+    cgpa: form.cgpa,
+    desired_cgpa: form.desired_cgpa,
+  });
+
+  try {
+    await updateProfile(userId, {
+      semester: Number(form.semester),
+      cgpa: Number(form.cgpa),
+      desired_cgpa: Number(form.desired_cgpa),
+      area_of_interest: form.area_of_interest,
+      phone_no: form.phone_no,
+      dream_company: form.dream_company,
+      dream_role: form.dream_role,
+      skills: form.skills,
+      roadmap: [],
+    });
+
+    alert("Profile Updated Successfully!");
+        navigate("/dashboard"); // ✅ REDIRECT HERE
+
+  } catch (err) {
+    console.log(err);
+    alert("Error: " + (err.response?.data?.detail || err.message));
+  }
+
+  setLoading(false);
+};
+
+
+useEffect(() => {
+  if (!userId) return;
+
+  axios
+    .get(`http://127.0.0.1:8000/users/${userId}`)
+    .then((res) => {
+      const data = res.data;
+
+      setForm({
+        semester: data.semester ?? "",
+        cgpa: data.cgpa ?? "",
+        desired_cgpa: data.desired_cgpa ?? "",
+        area_of_interest: data.area_of_interest ?? "",
+        phone_no: data.phone_no ?? "",
+        dream_company: data.dream_company ?? "",
+        dream_role: data.dream_role ?? "",
+        skills: data.skills ?? [],
       });
-
-      alert("Profile Updated Successfully!");
-    } catch (err) {
-      console.log(err);
-      alert("Error: " + (err.response?.data?.detail || err.message));
-    }
-
-    setLoading(false);
-  };
+    })
+    .catch((err) => console.log("Profile fetch error", err));
+}, [userId]);
 
   return (
     <div className="form-container">
-
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         className="form-card"
       >
-
         <h1 className="form-title">
           Smart<span>Scholar</span>
         </h1>
 
-        <p className="form-subtitle">Step {step} of 2 — Complete your profile</p>
+        <p className="form-subtitle">
+          Step {step} of 2 — Complete your profile
+        </p>
 
-        {/* ---------------------- STEP 1 ---------------------- */}
+        {/* STEP 1 */}
         {step === 1 && (
           <form onSubmit={handleNext}>
-            
-            {/* CGPA */}
+
             <div className="form-group">
               <label className="form-label">Current CGPA</label>
               <input
@@ -104,18 +122,21 @@ export default function ProfileForm() {
                 step="0.01"
                 className="form-input"
                 value={form.cgpa}
-                onChange={(e) => setForm({ ...form, cgpa: e.target.value })}
+                onChange={(e) =>
+                  setForm({ ...form, cgpa: e.target.value })
+                }
                 required
               />
             </div>
 
-            {/* Semester */}
             <div className="form-group">
               <label className="form-label">Current Semester</label>
               <select
                 className="form-select"
                 value={form.semester}
-                onChange={(e) => setForm({ ...form, semester: e.target.value })}
+                onChange={(e) =>
+                  setForm({ ...form, semester: e.target.value })
+                }
                 required
               >
                 <option value="">Select Semester</option>
@@ -131,11 +152,10 @@ export default function ProfileForm() {
           </form>
         )}
 
-        {/* ---------------------- STEP 2 ---------------------- */}
+        {/* STEP 2 */}
         {step === 2 && (
           <form onSubmit={handleSubmit}>
-            
-            {/* Area of Interest */}
+
             <div className="form-group">
               <label className="form-label">Area of Interest</label>
               <input
@@ -149,7 +169,6 @@ export default function ProfileForm() {
               />
             </div>
 
-            {/* Desired CGPA */}
             <div className="form-group">
               <label className="form-label">Desired CGPA</label>
               <input
@@ -164,7 +183,6 @@ export default function ProfileForm() {
               />
             </div>
 
-            {/* Phone Number */}
             <div className="form-group">
               <label className="form-label">Phone Number</label>
               <input
@@ -178,7 +196,6 @@ export default function ProfileForm() {
               />
             </div>
 
-            {/* Dream Company */}
             <div className="form-group">
               <label className="form-label">Dream Company</label>
               <input
@@ -191,7 +208,6 @@ export default function ProfileForm() {
               />
             </div>
 
-            {/* Dream Role */}
             <div className="form-group">
               <label className="form-label">Dream Role</label>
               <input
@@ -204,33 +220,6 @@ export default function ProfileForm() {
               />
             </div>
 
-            {/* Skills */}
-            <div className="form-group">
-              <label className="form-label">Skills</label>
-              <div className="skills-row">
-                <input
-                  type="text"
-                  className="form-input"
-                  placeholder="Add a skill..."
-                  value={skillInput}
-                  onChange={(e) => setSkillInput(e.target.value)}
-                />
-                <button type="button" className="add-skill-btn" onClick={addSkill}>
-                  Add
-                </button>
-              </div>
-
-              <div className="skills-list">
-                {form.skills.map((skill, index) => (
-                  <span className="skill-tag" key={index}>
-                    {skill}
-                    <button onClick={() => removeSkill(index)}>×</button>
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Buttons */}
             <div className="button-row">
               <button className="back-btn" type="button" onClick={handleBack}>
                 ← Back

@@ -176,3 +176,99 @@
   0%, 100% { opacity: 0.3; transform: scale(1); }
   50% { opacity: 0.8; transform: scale(1.05); }
 }
+@media (max-width: 640px) {
+  .form-container {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .form-card {
+    max-width: 100%;
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .form-title {
+    font-size: 1.7rem;
+  }
+
+  .form-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-input,
+  .form-select {
+    padding: 14px;
+    font-size: 0.95rem;
+  }
+
+  .submit-btn {
+    font-size: 1rem;
+    padding: 14px;
+  }
+
+  .dashboard-link {
+    font-size: 0.8rem;
+  }
+
+  .glow-left,
+  .glow-right {
+    width: 180px;
+    height: 180px;
+    filter: blur(90px);
+  }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .form-card {
+    max-width: 380px;
+    padding: 30px;
+  }
+
+  .form-title {
+    font-size: 2.1rem;
+  }
+
+  .glow-left {
+    width: 220px;
+    height: 220px;
+  }
+
+  .glow-right {
+    width: 260px;
+    height: 260px;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .form-card {
+    max-width: 420px;
+  }
+}
+@media (min-width: 1441px) {
+  .form-card {
+    max-width: 480px;
+    padding: 44px;
+  }
+
+  .form-title {
+    font-size: 2.7rem;
+  }
+
+  .form-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .glow-left {
+    width: 340px;
+    height: 340px;
+  }
+
+  .glow-right {
+    width: 380px;
+    height: 380px;
+  }
+}

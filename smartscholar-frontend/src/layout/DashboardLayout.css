@@ -10,3 +10,37 @@
   background: #0a0d14;
   color: white;
 }
+@media (max-width: 640px) {
+  .layout-container {
+    flex-direction: column;
+  }
+
+  .layout-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 16px;
+    padding-bottom: 90px; /* bottom sidebar space */
+  }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .layout-content {
+    margin-left: 200px;
+    width: calc(100% - 200px);
+    padding: 24px;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .layout-content {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    padding: 30px;
+  }
+}
+@media (min-width: 1441px) {
+  .layout-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 40px;
+  }
+}
+

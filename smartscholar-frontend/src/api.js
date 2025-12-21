@@ -50,3 +50,4 @@ export const getSingleRoadmap = (id) => api.get(`/roadmaps/${id}/`);
 
 // Export default instance
 export default api;
+

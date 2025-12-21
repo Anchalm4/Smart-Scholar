@@ -1,159 +1,264 @@
-/* -------------------------
-   MAIN CONTAINER
--------------------------- */
+/* ===== CONTAINER ===== */
 .ats-container {
-  padding: 40px;
-  color: white;
-  background: #0b0f17;
   min-height: 100vh;
+  background: radial-gradient(circle at top left, #1e3a8a, #020617 70%);
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  box-sizing: border-box;
-}
-
-/* -------------------------
-   FORM CARD
--------------------------- */
-.ats-form {
-  background: rgba(255, 255, 255, 0.08);
-  padding: 24px;
-  border-radius: 14px;
-  max-width: 450px;
-  width: 100%;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 0 18px rgba(0, 0, 0, 0.3);
-}
-
-/* Form Labels (optional improvement) */
-.ats-form label {
-  display: block;
-  font-size: 0.9rem;
-  margin-bottom: 6px;
-  color: #cfcfcf;
-}
-
-/* -------------------------
-   INPUT FIELDS
--------------------------- */
-.ats-form input,
-.ats-form textarea {
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 14px;
-  border-radius: 8px;
-  border: none;
-  background: rgba(255,255,255,0.12);
+  align-items: center;
+  padding: 32px;
   color: white;
-  font-size: 1rem;
-  outline: none;
 }
 
-.ats-form input::placeholder,
-.ats-form textarea::placeholder {
-  color: #a0a0a0;
-}
-
-/* Textarea styling */
+/* ===== TEXTAREA FIX (JD VISIBILITY) ===== */
 .ats-form textarea {
-  resize: none;
-  height: 120px;
-}
-
-/* -------------------------
-   BUTTON
--------------------------- */
-button {
-  background: linear-gradient(90deg, #00e6ff, #00b3ff);
-  padding: 14px;
-  width: 100%;
-  border: none;
-  border-radius: 10px;
-  font-weight: bold;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: 0.25s ease;
-  color: #000;
-}
-
-button:hover {
-  background: linear-gradient(90deg, #00cbe6, #0098cc);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(0, 230, 255, 0.4);
-}
-
-/* -------------------------
-   RESULT BOX
--------------------------- */
-.ats-result {
-  margin-top: 30px;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 20px;
+  padding: 14px 16px;
   border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+
+  background: #ffffff;   /* white bg */
+  color: #0f172a;        /* DARK text */
+  font-weight: 500;
+
+  min-height: 160px;
+  resize: vertical;
+}
+
+/* Placeholder visible */
+.ats-form textarea::placeholder {
+  color: #64748b;
+}
+
+/* ===== CARD ===== */
+.ats-card {
   width: 100%;
-  max-width: 450px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.25);
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
 }
 
-.ats-result h3 {
-  margin-bottom: 14px;
+/* ===== HEAD ===== */
+.ats-card h1 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin-bottom: 6px;
 }
 
-/* Code Preview Styling */
-.preview pre {
-  background: #000;
-  padding: 12px;
-  white-space: pre-wrap;
-  border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.1);
-  font-size: 0.92rem;
+.subtitle {
+  color: #c7d2fe;
+  font-size: 0.95rem;
+  margin-bottom: 24px;
 }
 
-/* -------------------------
-   RESPONSIVE DESIGN
--------------------------- */
+/* ===== FORM ===== */
+.ats-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
-/* Tablets (max-width: 768px) */
-@media (max-width: 768px) {
+/* FIX INPUT VISIBILITY */
+.ats-form input[type="text"] {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+
+  background: #ffffff;
+  color: #0f172a;              /* 🔥 DARK TEXT */
+  font-weight: 500;
+}
+
+.ats-form input::placeholder {
+  color: #64748b;              /* placeholder visible */
+}
+
+
+.file-upload {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #bfdbfe;
+}
+
+.ats-form button {
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(to right, #22d3ee, #2563eb);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.ats-form button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.45);
+}
+
+/* ===== RESULT ===== */
+.ats-result {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* SCORE */
+.score-box {
+  text-align: center;
+}
+
+.score-box h2 {
+  font-size: 2.5rem;
+  color: #22c55e;
+}
+
+.progress {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, #22c55e, #4ade80);
+}
+
+/* KEYWORDS */
+.keywords-box h3 {
+  margin-bottom: 10px;
+}
+
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.keyword-chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  font-size: 0.8rem;
+}
+
+.success-text {
+  color: #22c55e;
+}
+
+/* PREVIEW */
+.preview-box summary {
+  cursor: pointer;
+  color: #93c5fd;
+  margin-bottom: 8px;
+}
+
+.preview-box pre {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 16px;
+  border-radius: 12px;
+  max-height: 200px;
+  overflow: auto;
+  font-size: 0.8rem;
+}
+@media (max-width: 640px) {
   .ats-container {
-    padding: 24px;
-    align-items: center;
+    padding: 16px;
+    align-items: flex-start;
   }
 
-  .ats-form,
-  .ats-result {
+  .ats-card {
+    padding: 20px;
+    border-radius: 18px;
     max-width: 100%;
   }
-}
 
-/* Large Phones (max-width: 480px) */
-@media (max-width: 480px) {
-  .ats-container {
-    padding: 16px;
+  .ats-card h1 {
+    font-size: 1.6rem;
   }
 
-  .ats-form {
-    padding: 20px;
-    border-radius: 10px;
-  }
-
-  button {
-    font-size: 1rem;
-    padding: 12px;
-  }
-}
-
-/* Small Phones (max-width: 360px) */
-@media (max-width: 360px) {
-  .ats-container {
-    padding: 12px;
-  }
-
-  .ats-form {
-    padding: 16px;
-  }
-
-  .preview pre {
+  .subtitle {
     font-size: 0.85rem;
+    margin-bottom: 18px;
+  }
+
+  .ats-form textarea {
+    min-height: 130px;
+    font-size: 0.9rem;
+  }
+
+  .ats-form input[type="text"] {
+    font-size: 0.9rem;
+  }
+
+  .ats-form button {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+
+  .score-box h2 {
+    font-size: 2rem;
+  }
+
+  .preview-box pre {
+    font-size: 0.75rem;
+    max-height: 160px;
+  }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .ats-card {
+    max-width: 480px;
+    padding: 26px;
+  }
+
+  .ats-card h1 {
+    font-size: 1.9rem;
+  }
+
+  .ats-form textarea {
+    min-height: 150px;
+  }
+
+  .score-box h2 {
+    font-size: 2.3rem;
+  }
+}
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .ats-card {
+    max-width: 520px;
+  }
+}
+@media (min-width: 1441px) {
+  .ats-card {
+    max-width: 580px;
+    padding: 36px;
+  }
+
+  .ats-card h1 {
+    font-size: 2.4rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .score-box h2 {
+    font-size: 2.8rem;
   }
 }
